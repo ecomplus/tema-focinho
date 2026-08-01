@@ -1,40 +1,50 @@
 {
   "metatags": {
-    "ogImage": "",
+    "ogImage": "/img/uploads/hero-caoegato-desk.jpg",
     "fbAppId": "",
     "twitterUsername": ""
   },
   "customCode": {
     "css": "",
-    "htmlHead": "",
+    "htmlHead": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap\">",
     "htmlBody": ""
   },
   "header": {
     "pitchBar": [
       {
-        "href": "/promotion",
-        "html": "Aproveite nossos descontos de até 50%!"
+        "href": "/assine",
+        "html": "<b>Assine a ração</b> <d-md>e economize até 15% —</d-md> a gente calcula quando acaba"
       },
       {
         "href": "",
-        "html": "<b>Frete grátis</b> <d-md>para todo Brasil</d-md> a partir de {free_shipping_from_value}"
+        "html": "<b>Frete grátis</b> <d-md>para todo o Brasil</d-md> a partir de {free_shipping_from_value}"
+      },
+      {
+        "href": "",
+        "html": "<b>5% off no Pix</b> <d-md>em todo o site</d-md>"
       }
     ],
     "inlineMenuCategories": {
-      "featured": [],
-      "random": 7
+      "featured": [
+        "caes",
+        "gatos"
+      ],
+      "random": 0
     },
     "isAlphabeticalSortSubmenu": false
   },
   "footer": {
     "categoriesList": {
       "isActive": true,
-      "title": "",
-      "slugs": []
+      "title": "Categorias",
+      "slugs": [
+        "caes",
+        "gatos"
+      ]
     },
     "pagesList": {
       "isActive": true,
-      "title": "",
+      "title": "Ajuda",
       "links": []
     },
     "stamps": [

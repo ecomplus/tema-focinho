@@ -1,14 +1,21 @@
 ---
 import type { CmsFields, InferCmsOutput } from '@@sf/content';
 import { bannerListCmsField } from '@@sf/composables/use-banner';
-import BannerPictures from '@@sf/components/BannerPictures.astro';
-import Banner from '~/components/Banner.vue';
+import Picture from '@@sf/components/Picture.astro';
 
+/*
+ * Grade de banners — variante Focinho (pet).
+ *
+ * NÃO usa o `Banner.vue` do starter: com `title`/`subtitle` ele vira grid de
+ * duas colunas com `p-12 xl:ps-32`, feito para largura total. Numa coluna de
+ * 1/3 o texto quebra uma palavra por linha — era o defeito reportado.
+ *
+ * Idioma do nicho (referência: Petz): card quadrado com canto bem arredondado
+ * e legenda sobre fundo colorido claro. É a grade mais "macia" das dez, no
+ * oposto do card de canto reto das variantes técnicas.
+ */
 export const cmsFields = ({
-  banners: {
-    required: true,
-    ...bannerListCmsField,
-  },
+  banners: { required: true, ...bannerListCmsField },
 }) as const satisfies CmsFields;
 
 export type Props = InferCmsOutput<typeof cmsFields>;
@@ -16,12 +23,36 @@ const { banners = [] } = Astro.props;
 ---
 
 <section class="ui-section">
-  <ul class="flex flex-wrap gap-4 lg:flex-nowrap">
+  <ul class="grid grid-cols-1 gap-5 sm:grid-cols-3">
     {banners.map((banner) => (
-      <li class="lg:flex-1 [&_img]:w-full [&_img]:object-cover">
-        <Banner {...banner}>
-          <BannerPictures {...banner} slot="picture" />
-        </Banner>
+      <li>
+        <a
+          href={banner.href || '#'}
+          class="group block overflow-hidden rounded-3xl bg-base-100
+          transition hover:shadow-lg"
+        >
+          <Picture
+            src={banner.img}
+            alt={banner.alt || ''}
+            widths={[400, 640, 828]}
+            sizes="(min-width: 640px) 33vw, 100vw"
+            loading="lazy"
+            class="aspect-square w-full object-cover transition-transform
+            duration-500 group-hover:scale-105"
+          />
+          {(banner.title || banner.subtitle) && (
+            <div class="bg-primary-50 px-5 py-4 text-center">
+              {banner.title && (
+                <h3 class="font-brand text-xl font-bold text-primary">
+                  {banner.title}
+                </h3>
+              )}
+              {banner.subtitle && (
+                <p class="mt-0.5 text-sm text-base-700">{banner.subtitle}</p>
+              )}
+            </div>
+          )}
+        </a>
       </li>
     ))}
   </ul>

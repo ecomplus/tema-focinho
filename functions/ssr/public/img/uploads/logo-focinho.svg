@@ -1,0 +1,23 @@
+<!--
+  Wordmark placeholder da variante "Focinho" (pet) — FONTE EDITÁVEL.
+  A loja serve o PNG gerado daqui: o `Picture` do storefront passa a imagem
+  pelo serviço de imagem do Astro, que rejeita `svg+xml`.
+
+  Regerar após editar:
+    node /tmp/rasterize.mjs <caminho-do-sharp> logo-focinho.svg logo-focinho.png 600
+
+  Fontes são as instaladas no ambiente que rasteriza (DejaVu/Ubuntu).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" width="300" height="72" role="img" aria-label="Focinho">
+  <!-- pegada -->
+  <g fill="#1668a8">
+    <ellipse cx="30" cy="44" rx="11" ry="9" />
+    <ellipse cx="16" cy="31" rx="4.5" ry="6" />
+    <ellipse cx="26" cy="26" rx="4.5" ry="6.5" />
+    <ellipse cx="36" cy="26" rx="4.5" ry="6.5" />
+    <ellipse cx="45" cy="32" rx="4.5" ry="6" />
+  </g>
+  <circle cx="30" cy="43" r="3.5" fill="#f4802f" />
+  <text x="62" y="42" font-family="Ubuntu Sans, DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#1f2831" letter-spacing="0.5">Focinho</text>
+  <text x="63" y="58" font-family="DejaVu Sans, system-ui, sans-serif" font-size="8" fill="#536b7e" letter-spacing="2.3">TUDO PARA CÃES E GATOS</text>
+</svg>
