@@ -32,6 +32,23 @@
       />
       <div class="flex basis-1/4
         items-center justify-end gap-3 px-2 text-base-800 lg:gap-4">
+        <!--
+          CTA DE ASSINATURA — arquétipo do nicho de recorrência.
+
+          Ração e areia acabam em ciclo previsível, e o valor de uma pet shop
+          está em capturar essa recompra. É o que a Petz faz com o programa de
+          assinatura. Deixar isso só numa página institucional joga fora a
+          principal alavanca de LTV do nicho, então ele vive no header e
+          SOBREVIVE ao sticky — continua visível enquanto o cliente navega.
+        -->
+        <a
+          href="/assinatura"
+          class="hidden shrink-0 rounded-full bg-secondary px-4 py-2 text-xs
+          font-bold uppercase tracking-wide text-white no-underline
+          transition hover:brightness-110 lg:inline-block"
+        >
+          Assine e economize 10%
+        </a>
         <form action="/s" method="get" class="relative">
           <label for="HeaderSearch" class="sr-only">
             {{ $t.i19searchProducts }}

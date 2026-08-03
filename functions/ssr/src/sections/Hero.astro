@@ -1,29 +1,83 @@
 ---
+/*
+  HERO COM SELEÇÃO DE PET — arquétipo do nicho pet (referência: Petz).
+
+  A primeira pergunta de uma pet shop é "para quem?": cão ou gato, porte,
+  idade. Um carrossel de banners adia essa pergunta; aqui ela é o próprio
+  hero, em cartões grandes ao lado da chamada.
+
+  Os atalhos são fixos porque a árvore de categorias da loja de demonstração
+  não tem eixo de espécie/porte cadastrado — apontam para busca por termo.
+*/
 import type { InferCmsOutput } from '@@sf/content';
 import { pageHeroCmsFields, usePageHero } from '@@sf/layouts/use-page-main';
-import BannerPictures from '@@sf/components/BannerPictures.astro';
-import HeroSlider from '~/components/HeroSlider.vue';
 
 export const cmsFields = pageHeroCmsFields;
 
 type HeroContent = InferCmsOutput<typeof cmsFields>;
 const { routeContext } = Astro.locals;
 const heroSlider = (await usePageHero({ routeContext })).heroSlider satisfies HeroContent;
-const { slides = [], ...props } = heroSlider;
+const { slides = [] } = heroSlider;
+const principal = slides[0];
+const pets = [
+  { nome: 'Cães', desc: 'Ração, petiscos e coleiras', href: '/s?q=cachorro' },
+  { nome: 'Gatos', desc: 'Areia, arranhadores e ração', href: '/s?q=gato' },
+  { nome: 'Filhotes', desc: 'Primeiros meses', href: '/s?q=filhote' },
+  { nome: 'Sênior', desc: 'Cuidado na idade avançada', href: '/s?q=senior' },
+];
 ---
 
-{slides.length > 0 && <>
-  <HeroSlider {...props} {slides} client:sf="lazy">
-    {slides[0] && <BannerPictures slot="picture-0" {...slides[0]} index={0} />}
-    {slides[1] && <BannerPictures slot="picture-1" {...slides[1]} index={1} />}
-    {slides[2] && <BannerPictures slot="picture-2" {...slides[2]} index={2} />}
-    {slides[3] && <BannerPictures slot="picture-3" {...slides[3]} index={3} />}
-    {slides[4] && <BannerPictures slot="picture-4" {...slides[4]} index={4} />}
-    {slides[5] && <BannerPictures slot="picture-5" {...slides[5]} index={5} />}
-    {slides[6] && <BannerPictures slot="picture-6" {...slides[6]} index={6} />}
-    {slides[7] && <BannerPictures slot="picture-7" {...slides[7]} index={7} />}
-    {slides[8] && <BannerPictures slot="picture-8" {...slides[8]} index={8} />}
-    {slides[9] && <BannerPictures slot="picture-9" {...slides[9]} index={9} />}
-    <!-- https://github.com/withastro/astro/issues/5066#issuecomment-1277998365 -->
-  </HeroSlider>
-</>}
+{principal && (
+  <section class="bg-primary-50">
+    <div class="mx-auto grid w-full items-center gap-8 px-5 py-9
+      lg:grid-cols-[1fr_1.05fr] lg:py-12 xl:max-w-[82rem]">
+      <div>
+        <h1 class="font-brand text-3xl font-extrabold leading-tight
+          text-base-900 md:text-4xl lg:text-5xl">
+          {principal.title}
+        </h1>
+        {principal.subtitle && (
+          <p class="mt-4 max-w-lg text-base leading-relaxed text-base-700">
+            {principal.subtitle}
+          </p>
+        )}
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          {principal.buttonText && (
+            <a
+              href={principal.buttonLink || '/'}
+              class="inline-block rounded-full bg-primary px-7 py-3.5 text-sm
+              font-bold text-white no-underline transition
+              hover:brightness-110"
+            >
+              {principal.buttonText}
+            </a>
+          )}
+          <a
+            href="/assinatura"
+            class="inline-block rounded-full border-2 border-secondary px-7
+            py-3 text-sm font-bold text-secondary no-underline transition
+            hover:bg-secondary hover:text-white"
+          >
+            Assinar e economizar 10%
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        {pets.map((pet) => (
+          <a
+            href={pet.href}
+            class="group rounded-2xl bg-white p-5 no-underline shadow-sm
+            transition hover:-translate-y-0.5 hover:shadow-md"
+          >
+            <h2 class="font-brand text-xl font-extrabold text-base-900
+              transition group-hover:text-primary">
+              {pet.nome}
+            </h2>
+            <p class="mt-1 text-sm text-base-500">{pet.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
