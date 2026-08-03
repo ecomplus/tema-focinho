@@ -35,6 +35,10 @@
           <CartItem :item="item" class="mb-3 rounded-xl bg-white p-3" />
         </li>
       </ul>
+      <CartSuggestedProducts
+        v-if="suggestedProductIds.length"
+        :ordered-product-ids="suggestedProductIds"
+      />
     </article>
     <footer class="border-t border-base-200 px-5 py-4">
       <div class="rounded-xl border-2 border-secondary p-3">
@@ -83,6 +87,8 @@ import { shoppingCart, totalItems } from '@@sf/state/shopping-cart';
 import CheckoutLink from '@@sf/components/CheckoutLink.vue';
 import Prices from '~/components/Prices.vue';
 import CartItem from '~/components/CartItem.vue';
+import CartSuggestedProducts from '~/components/CartSuggestedProducts.vue';
+import { suggestedProductIds } from '~/state/cart-suggested-products';
 
 const emit = defineEmits(['close']);
 const frequencias = ['30 dias', '45 dias', '60 dias'];
