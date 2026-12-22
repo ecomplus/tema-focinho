@@ -1,13 +1,7 @@
 {
   "sections": [
     {
-      "type": "search-showcase",
-      "fixedParams": {
-        "categories.name": [
-          "Cães",
-          "Gatos"
-        ]
-      }
+      "type": "search-showcase"
     }
   ]
 }
