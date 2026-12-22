@@ -83,15 +83,24 @@ O catálogo é remoto: sem uma loja E-Com Plus configurada (`npm run setup`), as
 vitrines de produto vêm vazias — o hero, os banners e a seção de nicho
 renderizam normalmente.
 
+## De onde vêm os dados
+
+- **A especificação vem do cadastro.** Card, ficha do produto e filtros leem
+  `product.specifications` por `src/lib/specs.ts` (idade, porte, peso, assinável). Produto sem a chave
+  simplesmente não mostra o dado. Na demo quem preenche é
+  `demo-catalog/specs-curadas.mjs`.
+- **Busca e relacionados ficam no nicho** por `fixedParams` em
+  `content/pages/search.json`. A demo divide a loja 1011 com outros quinze
+  temas. Loja com catálogo próprio pode apagar esse campo.
+
 ## Pendências conhecidas
 
-- **A tabela de duração é maquete estática.** Não calcula nada e não vem do
-  rótulo do produto. A conta real varia por marca, fórmula e animal.
+- **Os dias de ração são estimativa** com consumo diário fixo por porte. A conta
+  real varia por marca, fórmula e animal, e a seção diz isso.
+- **Assinatura depende de aplicativo de recorrência.** `/p/assinatura` diz isso.
 - **O fluxo de receita veterinária é copy.** Não há upload nem validação de
   documento. Se a hipótese avançar, é o primeiro item a especificar.
 - Logo e ícone são wordmarks placeholder rasterizados.
-- As rotas (`/s/cao-filhote`, `/assine`…) só respondem depois que o catálogo
-  tiver as categorias correspondentes.
 
 ## Como atualizar a base da plataforma
 
