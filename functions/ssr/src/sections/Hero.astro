@@ -6,11 +6,12 @@
   idade. Um carrossel de banners adia essa pergunta; aqui ela é o próprio
   hero, em cartões grandes ao lado da chamada.
 
-  Os atalhos são fixos porque a árvore de categorias da loja de demonstração
-  não tem eixo de espécie/porte cadastrado — apontam para busca por termo.
+  Cães e gatos abrem a categoria; filhote e sênior, a categoria de cães já
+  filtrada pela especificação `idade`.
 */
 import type { InferCmsOutput } from '@@sf/content';
 import { pageHeroCmsFields, usePageHero } from '@@sf/layouts/use-page-main';
+import { urlFiltro } from '~/lib/specs';
 
 export const cmsFields = pageHeroCmsFields;
 
@@ -20,10 +21,10 @@ const heroSlider = (await usePageHero({ routeContext })).heroSlider satisfies He
 const { slides = [] } = heroSlider;
 const principal = slides[0];
 const pets = [
-  { nome: 'Cães', desc: 'Ração, petiscos e coleiras', href: '/s?q=cachorro' },
-  { nome: 'Gatos', desc: 'Areia, arranhadores e ração', href: '/s?q=gato' },
-  { nome: 'Filhotes', desc: 'Primeiros meses', href: '/s?q=filhote' },
-  { nome: 'Sênior', desc: 'Cuidado na idade avançada', href: '/s?q=senior' },
+  { nome: 'Cães', desc: 'Ração, petiscos e coleiras', href: '/caes' },
+  { nome: 'Gatos', desc: 'Areia, arranhadores e ração', href: '/gatos' },
+  { nome: 'Cão filhote', desc: 'Até 12 meses', href: urlFiltro('/caes', { idade: 'Filhote' }) },
+  { nome: 'Cão sênior', desc: 'A partir de 7 anos', href: urlFiltro('/caes', { idade: 'Sênior' }) },
 ];
 ---
 
@@ -53,12 +54,12 @@ const pets = [
             </a>
           )}
           <a
-            href="/assinatura"
+            href="/p/assinatura"
             class="inline-block rounded-full border-2 border-secondary px-7
             py-3 text-sm font-bold text-secondary no-underline transition
             hover:bg-secondary hover:text-white"
           >
-            Assinar e economizar 10%
+            Assinar e economizar
           </a>
         </div>
       </div>

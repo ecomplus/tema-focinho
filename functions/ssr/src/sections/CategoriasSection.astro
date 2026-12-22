@@ -1,0 +1,89 @@
+---
+/*
+  ATALHOS VISUAIS — variante Focinho (pet).
+
+  Todo líder de mercado abre a home com o departamento ILUSTRADO logo abaixo
+  do hero (referência: Cobasi). Até aqui este tema só tinha o menu de
+  texto, e quem rolava a página não descobria o tamanho do catálogo.
+
+  Bicho × fase da vida, e não departamento: ração de filhote e de sênior
+  não se trocam, e é o primeiro filtro que o dono faz.
+
+  Os links são categoria ou categoria + especificação, no formato que a vitrine
+  de busca lê da URL (`?f%5Cspecifications.<chave>.value=`). Nunca `/s/<termo>`:
+  essa rota não existe no build estático e cai na página de erro.
+*/
+import type { CmsFields, InferCmsOutput } from '@@sf/content';
+import Picture from '@@sf/components/Picture.astro';
+
+export const cmsFields = ({
+  title: {
+    widget: 'string',
+    label: { pt: 'Título', en: 'Title' },
+  },
+  items: {
+    widget: 'list',
+    label: { pt: 'Atalhos', en: 'Shortcuts' },
+    summary: '{{fields.title}}',
+    fields: {
+      title: {
+        widget: 'string',
+        label: { pt: 'Nome', en: 'Name' },
+      },
+      subtitle: {
+        widget: 'string',
+        label: { pt: 'Apoio', en: 'Support text' },
+      },
+      href: {
+        widget: 'string',
+        label: { pt: 'Link', en: 'Link' },
+      },
+      img: {
+        widget: 'image',
+        label: { pt: 'Foto', en: 'Photo' },
+      },
+    },
+  },
+}) as const satisfies CmsFields;
+
+export type Props = InferCmsOutput<typeof cmsFields>;
+const { title = 'Quem está em casa?', items = [] } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="ui-section">
+    <h2 class="mb-5 text-2xl text-base-900 ui-text-brand md:text-3xl">
+      {title}
+    </h2>
+    <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item) => (
+        <li>
+          <a
+            href={item.href || '/s'}
+            class="group flex items-center gap-4 rounded-3xl bg-base-100 p-3 no-underline
+            transition hover:bg-primary-100"
+          >
+            <div class="size-20 shrink-0 overflow-hidden rounded-2xl">
+              <Picture
+                src={item.img}
+                alt=""
+                widths={[200, 400, 640]}
+                sizes="(min-width: 768px) 25vw, 50vw"
+                loading="lazy"
+                class="size-20 object-cover transition duration-300 group-hover:scale-110"
+              />
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-brand text-lg font-bold leading-tight text-base-900">
+                {item.title}
+              </h3>
+              {item.subtitle && (
+                <p class="text-sm text-base-600">{item.subtitle}</p>
+              )}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

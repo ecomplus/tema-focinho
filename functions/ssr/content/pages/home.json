@@ -13,7 +13,7 @@
         "href": "",
         "title": "Tudo para os dois lados da casa",
         "subtitle": "Ração, petisco, higiene e brinquedo — filtrados por espécie, porte e idade, não por prateleira.",
-        "buttonLink": "/s/cao-adulto",
+        "buttonLink": "/s",
         "buttonText": "Ver o catálogo"
       },
       {
@@ -25,12 +25,79 @@
         "href": "",
         "title": "A gente sabe quando a ração acaba",
         "subtitle": "Assine, escolha a cadência e receba antes do saco esvaziar. Ajuste quando o peso dele mudar.",
-        "buttonLink": "/assine",
+        "buttonLink": "/p/assinatura",
         "buttonText": "Assinar ração"
       }
     ]
   },
   "sections": [
+    {
+      "type": "c:beneficios",
+      "items": [
+        {
+          "title": "Ração programada",
+          "subtitle": "Antes do saco acabar",
+          "icon": "calendar-check"
+        },
+        {
+          "title": "Retire na loja",
+          "subtitle": "Sem frete",
+          "icon": "store-alt"
+        },
+        {
+          "title": "{parcelas} sem juros",
+          "subtitle": "Ou {pix} no Pix",
+          "icon": "credit-card"
+        },
+        {
+          "title": "Frete grátis",
+          "subtitle": "Acima de {frete}",
+          "icon": "package"
+        }
+      ]
+    },
+    {
+      "type": "c:categorias",
+      "title": "Quem está em casa?",
+      "items": [
+        {
+          "title": "Cão filhote",
+          "subtitle": "Até 12 meses",
+          "href": "/caes?f%5Cspecifications.idade.value=filhote",
+          "img": "/img/uploads/cat-caes-03.jpg"
+        },
+        {
+          "title": "Cão adulto",
+          "subtitle": "De 1 a 7 anos",
+          "href": "/caes?f%5Cspecifications.idade.value=adulto",
+          "img": "/img/uploads/cat-caes-01.jpg"
+        },
+        {
+          "title": "Cão sênior",
+          "subtitle": "A partir de 7 anos",
+          "href": "/caes?f%5Cspecifications.idade.value=senior",
+          "img": "/img/uploads/banner-cao.jpg"
+        },
+        {
+          "title": "Gato filhote",
+          "subtitle": "Até 12 meses",
+          "href": "/gatos?f%5Cspecifications.idade.value=filhote",
+          "img": "/img/uploads/cat-gatos-04.jpg"
+        },
+        {
+          "title": "Gato adulto",
+          "subtitle": "De 1 a 10 anos",
+          "href": "/gatos?f%5Cspecifications.idade.value=adulto",
+          "img": "/img/uploads/cat-gatos-01.jpg"
+        },
+        {
+          "title": "Gato sênior",
+          "subtitle": "A partir de 10 anos",
+          "href": "/gatos?f%5Cspecifications.idade.value=senior",
+          "img": "/img/uploads/cat-gatos-05.jpg"
+        }
+      ]
+    },
     {
       "type": "product-shelf",
       "collectionIdAndInfo": "6a6cef434043b535fb4048c2:categories:Cães:/caes",
@@ -53,23 +120,23 @@
         {
           "img": "/img/uploads/banner-cao.jpg",
           "alt": "Retrato de um golden retriever",
-          "href": "/s/cao-adulto",
+          "href": "/caes",
           "title": "Cães",
           "subtitle": "Do filhote ao sênior"
         },
         {
           "img": "/img/uploads/banner-gato.jpg",
           "alt": "Gato laranja descansando em um arranhador",
-          "href": "/s/gato-adulto",
+          "href": "/gatos",
           "title": "Gatos",
           "subtitle": "Ração, areia e arranhador"
         },
         {
           "img": "/img/uploads/banner-racao.jpg",
           "alt": "Close de ração seca para cães e gatos",
-          "href": "/assine",
+          "href": "/p/assinatura",
           "title": "Assine a ração",
-          "subtitle": "Até 15% e chega antes de acabar"
+          "subtitle": "Com desconto, e chega antes de acabar"
         }
       ]
     },

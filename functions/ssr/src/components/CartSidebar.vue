@@ -43,7 +43,7 @@
     <footer class="border-t border-base-200 px-5 py-4">
       <div class="rounded-xl border-2 border-secondary p-3">
         <p class="text-sm font-bold text-base-900">
-          Assinar e economizar 10%
+          Assinar e economizar
         </p>
         <p class="mt-0.5 text-xs text-base-600">
           Receba sempre que acabar, sem precisar lembrar

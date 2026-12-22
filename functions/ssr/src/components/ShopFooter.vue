@@ -23,7 +23,7 @@
           </p>
         </div>
         <a
-          href="/assine"
+          href="/p/assinatura"
           class="mt-4 inline-block shrink-0 rounded-full bg-white px-6 py-2.5
           font-bold text-primary transition hover:bg-base-100 sm:mt-0"
         >Ver como funciona</a>

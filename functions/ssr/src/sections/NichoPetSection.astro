@@ -1,166 +1,61 @@
 ---
 /*
- * Seção de vitrine específica do nicho pet.
+ * Bloco de nicho — pet.
  *
- * ================== LER ANTES DE USAR EM VENDA ==================
+ * Ração é consumo previsível: o peso do animal define gramas por dia, e gramas
+ * por dia definem a data da próxima compra. É o que faz a assinatura deixar de
+ * ser desconto e virar utilidade.
  *
- * Esta é a ÚNICA das nove variantes sem nenhuma loja do nicho na base de
- * clientes da plataforma. Alimentício tem Tia Sônia e BarraDoce; moda tem
- * Don't Quest e Lado Fit; construção tem Atlas Parafusos. Pet não tem nada.
- *
- * Entrou na lista por ser a categoria de MAIOR CRESCIMENTO do e-commerce
- * brasileiro (~38%) e por casar quase perfeitamente com recursos que a
- * plataforma já tem — assinatura, multi CD, fidelidade. Mas é aposta de
- * mercado, não de prova: em call de venda não há case do nicho para mostrar.
- *
- * ==================================================================
- *
- * O eixo é a assinatura de ração, que é o caso canônico de reposição
- * programada: consumo previsível (peso do animal × gramas/dia), embalagem
- * grande e recompra mensal. O bloco de "quanto dura" é o que transforma
- * assinatura de desconto em utilidade.
- *
- * A prescrição veterinária é o pedaço regulado: ração terapêutica e
- * medicamento exigem receita, e a loja não pode fingir que não. Mesmo
- * tratamento dado ao produto controlado na variante de clubes de tiro.
- *
- * Registrada como `c:nicho-pet` em `_Sections.astro` porque o UnoCSS só varre
- * `src/**`.
- *
- * ATENÇÃO: a calculadora de duração e o fluxo de receita são maquete
- * estática. Não calculam nada nem validam documento.
+ * A conta é a mesma da ficha do produto (`NichoFicha.vue`): peso metabólico,
+ * arredondado. É ESTIMATIVA e está escrito na tela. Ração prescrita e
+ * medicamento veterinário exigem receita; o aviso fica em `/p/terms`.
  */
 export type Props = { cmsPreview?: Record<string, unknown> };
 
-const perfis = [
-  { label: 'Cão filhote', href: '/s/cao-filhote' },
-  { label: 'Cão adulto', href: '/s/cao-adulto' },
-  { label: 'Cão sênior', href: '/s/cao-senior' },
-  { label: 'Gato filhote', href: '/s/gato-filhote' },
-  { label: 'Gato adulto', href: '/s/gato-adulto' },
-  { label: 'Castrado', href: '/s/castrado' },
-];
-
-/* Amostra ilustrativa. A conta real depende do rótulo de cada ração. */
-const duracao = [
-  { porte: 'Até 10 kg', consumo: '150 g/dia', saco: '10,1 kg', dura: '~67 dias' },
-  { porte: '10 a 25 kg', consumo: '320 g/dia', saco: '15 kg', dura: '~47 dias' },
-  { porte: 'Acima de 25 kg', consumo: '480 g/dia', saco: '20 kg', dura: '~42 dias' },
-];
-
-const cuidados = [
-  {
-    title: 'Saco de 15 kg não é frete comum',
-    text: 'Item pesado sai do estoque regional mais próximo do seu CEP. Menos '
-      + 'quilômetro rodado é frete mais barato — e ração que chega inteira.',
-  },
-  {
-    title: 'Ração terapêutica pede receita',
-    text: 'Dieta prescrita e medicamento veterinário exigem receita válida. A '
-      + 'loja pede o documento antes de liberar, porque a norma é essa.',
-  },
-  {
-    title: 'Troca de marca é assunto sério',
-    text: 'Mudança brusca de ração faz mal ao animal. Na transição, o pedido '
-      + 'sugere a proporção de mistura por dia em vez de só entregar o saco novo.',
-  },
-];
+const porDia = (kg: number) => Math.round((33 * kg ** 0.75) / 5) * 5;
+const caes = [
+  { porte: 'Pequeno', kg: 7, saco: 3 },
+  { porte: 'Médio', kg: 15, saco: 10.1 },
+  { porte: 'Grande', kg: 30, saco: 15 },
+].map((cao) => ({
+  ...cao,
+  consumo: porDia(cao.kg),
+  dias: Math.round((cao.saco * 1000) / porDia(cao.kg)),
+}));
 ---
 
 <section class="ui-section">
-  <div class="mx-auto max-w-screen-xl px-4">
-
-    <div class="mb-12">
-      <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">
-        Comece pelo seu bicho
-      </p>
-      <h2 class="text-2xl font-bold text-base-900 md:text-3xl">
-        Filhote, adulto e sênior não comem a mesma coisa
-      </h2>
-      <p class="mt-3 max-w-2xl text-base-700">
-        Espécie, porte, idade e se é castrado mudam a ração inteira. Diga quem
-        é o seu, e o catálogo já chega filtrado.
-      </p>
-      <ul class="mt-6 flex flex-wrap gap-3">
-        {perfis.map(({ label, href }) => (
-          <li>
-            <a
-              href={href}
-              class="inline-block rounded-full border border-base-300 bg-base-50
-              px-4 py-2 text-sm font-medium text-base-800 transition
-              hover:border-primary hover:text-primary"
-            >{label}</a>
+  <div class="overflow-hidden rounded-3xl bg-primary-50">
+    <div class="grid items-center gap-8 p-7 md:p-10 lg:grid-cols-[1fr_1.3fr] lg:gap-14">
+      <div>
+        <h2 class="text-2xl leading-tight text-base-900 ui-text-brand md:text-3xl">
+          Quando a ração vai acabar?
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-base-700">
+          Em cada saco você informa o peso do seu cão ou gato e vê quantos dias
+          ele dura. Dá para programar o próximo antes de o pote esvaziar.
+        </p>
+        <a href="/p/assinatura" class="mt-6 inline-block ui-btn ui-btn-primary">
+          Ver como funciona
+        </a>
+      </div>
+      <ul class="grid gap-3 sm:grid-cols-3">
+        {caes.map(({
+          porte, kg, saco, consumo, dias,
+        }) => (
+          <li class="rounded-2xl bg-white p-5 text-center shadow-sm">
+            <p class="text-sm font-bold text-base-700">{porte}, {kg} kg</p>
+            <p class="mt-2 font-brand text-4xl font-extrabold leading-none text-primary">{dias}</p>
+            <p class="text-sm text-base-700">dias</p>
+            <p class="mt-3 text-xs text-base-600">
+              saco de {saco.toLocaleString('pt-BR')} kg, {consumo} g por dia
+            </p>
           </li>
         ))}
       </ul>
     </div>
-
-    <div class="mb-12 rounded border border-base-200 bg-base-50 p-6 md:p-8">
-      <h3 class="text-xl font-bold text-base-900">
-        A pergunta não é o preço do saco. É quando ele acaba.
-      </h3>
-      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-base-700">
-        Ração tem consumo previsível: peso do animal define gramas por dia, e
-        gramas por dia define a data da próxima compra. Com isso a assinatura
-        deixa de ser desconto e vira utilidade — chega antes de acabar, sem
-        você precisar lembrar.
-      </p>
-      <div class="mt-6 overflow-x-auto">
-        <table class="w-full min-w-[520px] text-left text-sm">
-          <thead>
-            <tr class="border-b border-base-300 text-xs uppercase tracking-wider text-base-600">
-              <th class="py-2 pr-4 font-semibold">Porte</th>
-              <th class="py-2 pr-4 font-semibold">Consumo</th>
-              <th class="py-2 pr-4 font-semibold">Embalagem</th>
-              <th class="py-2 font-semibold">Duração</th>
-            </tr>
-          </thead>
-          <tbody>
-            {duracao.map(({ porte, consumo, saco, dura }) => (
-              <tr class="border-b border-base-200">
-                <td class="py-2 pr-4 font-semibold text-base-900">{porte}</td>
-                <td class="py-2 pr-4 text-base-700">{consumo}</td>
-                <td class="py-2 pr-4 text-base-700">{saco}</td>
-                <td class="py-2 font-semibold text-primary">{dura}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="mt-5 text-xs text-base-500">
-        Demonstração de vitrine: os valores são ilustrativos e não vêm do
-        rótulo do produto. A conta real varia por marca, fórmula e animal.
-      </p>
-    </div>
-
-    <div class="mb-12 grid gap-6 md:grid-cols-3">
-      {cuidados.map(({ title, text }) => (
-        <div class="rounded border border-base-200 p-6">
-          <h3 class="font-semibold text-base-900">{title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-base-700">{text}</p>
-        </div>
-      ))}
-    </div>
-
-    <div
-      class="flex flex-col gap-6 rounded bg-primary p-8 text-white md:flex-row
-      md:items-center md:justify-between"
-    >
-      <div class="max-w-xl">
-        <h3 class="text-xl font-bold md:text-2xl">
-          Assine e esqueça — até a ração acabar de novo
-        </h3>
-        <p class="mt-2 text-white/90">
-          Escolha a cadência, receba com desconto e ajuste quando o peso do
-          animal mudar. Pausa, adia ou cancela sozinho pelo painel.
-        </p>
-      </div>
-      <a
-        href="/assine"
-        class="inline-block shrink-0 rounded bg-secondary px-6 py-3 text-center
-        font-semibold text-white transition hover:bg-white hover:text-primary"
-      >Ver como funciona</a>
-    </div>
-
+    <p class="border-t border-primary-100 px-7 py-3 text-xs text-base-600 md:px-10">
+      Estimativa para cão adulto. A quantidade certa está no rótulo e com o veterinário.
+    </p>
   </div>
 </section>

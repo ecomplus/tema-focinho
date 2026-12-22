@@ -14,3 +14,8 @@ registrados por cortesia e para rastreabilidade.
 | `banner-cao.jpg` | Banner: cães | Claudio Carrozzo (@uguccione65) | https://unsplash.com/photos/golden-retriever-lying-on-floor-JOBAGb9NGjQ |
 | `banner-gato.jpg` | Banner: gatos | R. Laude (@misoju) | https://unsplash.com/photos/a-fluffy-orange-cat-rests-on-a-perch-Za9mkkjhYvY |
 | `banner-racao.jpg` | Banner: assinatura de ração | Daniel Dan (@outsideclick) | https://unsplash.com/photos/a-plate-of-food-c8sjKUIUVvw |
+| `cat-caes-03.jpg` | Atalho visual: Cão filhote | Unsplash (mesma foto do produto DEMO-NICHO-caes-03) | https://images.unsplash.com/photo-1598134493179-51332e56807f |
+| `cat-caes-01.jpg` | Atalho visual: Cão adulto | Unsplash (mesma foto do produto DEMO-NICHO-caes-01) | https://images.unsplash.com/photo-1591946559594-8c6d3b7391eb |
+| `cat-gatos-04.jpg` | Atalho visual: Gato filhote | Unsplash (mesma foto do produto DEMO-NICHO-gatos-04) | https://images.unsplash.com/photo-1759568572543-bd80071f777c |
+| `cat-gatos-01.jpg` | Atalho visual: Gato adulto | Unsplash (mesma foto do produto DEMO-NICHO-gatos-01) | https://images.unsplash.com/photo-1490650034439-fd184c3c86a5 |
+| `cat-gatos-05.jpg` | Atalho visual: Gato sênior | Unsplash (mesma foto do produto DEMO-NICHO-gatos-05) | https://images.unsplash.com/photo-1769996592672-63ebdf98b420 |
