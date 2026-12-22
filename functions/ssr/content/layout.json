@@ -12,8 +12,8 @@
   "header": {
     "pitchBar": [
       {
-        "href": "/assine",
-        "html": "<b>Assine a ração</b> <d-md>e economize até 15% —</d-md> a gente calcula quando acaba"
+        "href": "/p/assinatura",
+        "html": "<b>Assine a ração</b> <d-md>e receba com desconto:</d-md> a gente calcula quando acaba"
       },
       {
         "href": "",
@@ -31,7 +31,23 @@
       ],
       "random": 0
     },
-    "isAlphabeticalSortSubmenu": false
+    "isAlphabeticalSortSubmenu": false,
+    "custom": {
+      "atalhos": [
+        {
+          "title": "Filhotes",
+          "href": "/caes?f%5Cspecifications.idade.value=filhote"
+        },
+        {
+          "title": "Rações",
+          "href": "/caes?f%5Cspecifications.tipo.value=racao"
+        },
+        {
+          "title": "Petiscos",
+          "href": "/caes?f%5Cspecifications.tipo.value=petisco"
+        }
+      ]
+    }
   },
   "footer": {
     "categoriesList": {
