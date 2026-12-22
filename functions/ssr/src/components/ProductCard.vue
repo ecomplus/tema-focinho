@@ -11,8 +11,9 @@
   `ALink` (input dentro de `<a>` navega ao clicar), e a moldura do card por
   isso passou do link para a div que envolve os dois.
 
-  ATENÇÃO: o selo é estático. Ligar de verdade depende de o produto ter
-  marcação de "assinável" no cadastro. Está listado nas pendências do README.
+  O selo vem de `specifications.assinavel`: ração, areia e sachê acabam todo mês,
+  coleira e caixa de transporte não. O preço por quilo sai do peso cadastrado e
+  é o que permite comparar embalagem de tamanho diferente.
 -->
 <template>
   <article
@@ -43,7 +44,7 @@
           </span>
         </div>
 
-        <div class="flex grow flex-col justify-between p-4">
+        <div class="flex grow flex-col p-4 [&>:last-child]:mt-auto">
           <component
             :is="headingTag"
             class="line-clamp-2 text-sm font-semibold leading-snug no-underline"
@@ -51,9 +52,10 @@
           >
             {{ title }}
           </component>
+          <p v-if="perfil" class="mt-1 text-xs text-base-500">{{ perfil }}</p>
           <div class="pt-2">
             <span
-              v-if="isActive"
+              v-if="isActive && isAssinavel"
               class="mb-1.5 inline-block rounded-full bg-primary-50 px-2.5
               py-0.5 text-[0.6875rem] font-bold text-primary"
             >
@@ -61,6 +63,9 @@
             </span>
             <div v-if="isActive" class="[&_*]:font-bold">
               <Prices :product="product" />
+              <p v-if="precoPorQuilo" class="mt-0.5 text-xs text-base-500">
+                {{ precoPorQuilo }}
+              </p>
             </div>
             <span v-else class="bg-warning-100 text-warning-700 ui-badge">
               {{ !isInStock ? $t.i19outOfStock : $t.i19inactive }}
@@ -77,9 +82,10 @@
           <QuantitySelector v-model="quantityToAdd" />
           <button
             class=":uno: w-full ui-btn-sm ui-btn-primary"
+            :aria-label="`${$t.i19addToCart}: ${title}`"
             @click.stop.prevent="loadToCart(quantityToAdd)"
           >
-            {{ $t.i19addToCart }}
+            Adicionar
           </button>
         </div>
       </div>
@@ -88,10 +94,14 @@
 </template>
 
 <script setup lang="ts">
+import { formatMoney, price as getPrice } from '@ecomplus/utils';
 import {
   type Props as UseProductCardProps,
   useProductCard,
 } from '@@sf/composables/use-product-card';
+import {
+  listaSpec, medidaSpec, textoSpec, useSpecs,
+} from '~/lib/specs';
 import Prices from '~/components/Prices.vue';
 import QuantitySelector from '~/components/QuantitySelector.vue';
 
@@ -114,5 +124,24 @@ const {
   isFailedToCart,
 } = useProductCard(props as UseProductCardProps);
 const card = ref<HTMLElement | null>(null);
+
+const specs = useSpecs(product);
+const isAssinavel = computed(() => /^sim$/i.test(textoSpec(specs.value, 'assinavel')));
+const perfil = computed(() => {
+  const idades = listaSpec(specs.value, 'idade');
+  const portes = listaSpec(specs.value, 'porte');
+  return [
+    idades.length > 2 ? 'Todas as idades' : idades.join(' e '),
+    portes.length > 2 ? 'todos os portes'
+      : portes.length && `porte ${portes.join(' e ').toLowerCase()}`,
+  ].filter(Boolean).join(' · ');
+});
+/* Com grade de embalagem o peso do cadastro não é o da opção mostrada. */
+const precoPorQuilo = computed(() => {
+  const medida = medidaSpec(specs.value, 'peso');
+  if (!medida || medida.isVolume || hasVariations.value) return '';
+  return `${formatMoney((getPrice(product) / medida.base) * 1000)} por kg`;
+});
+
 const quantityToAdd = ref(1);
 </script>
